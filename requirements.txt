@@ -1,0 +1,6 @@
+starlette
+uvicorn
+sqlalchemy
+jinja2
+aiosqlite
+pygments

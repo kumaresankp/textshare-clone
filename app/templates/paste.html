@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ paste.title if paste else 'Paste' }}</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    {% if style %}
+    <style>
+        {{ style | safe }}
+    </style>
+    {% endif %}
+</head>
+<body>
+
+<div class="container">
+
+    {% if error %}
+        <h1>{{ error }}</h1>
+    {% else %}
+
+        <h1>{{ paste.title }}</h1>
+
+        <p>
+            Share URL:
+            <a href="">
+                {{ request.url }}
+            </a>
+        </p>
+
+        <div class="paste-box">
+            {{ code | safe }}
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TextShare Clone</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🚀 TextShare Clone</h1>
+
+    <form action="/create" method="post">
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Paste title"
+        >
+
+        <select name="language">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="text">Plain Text</option>
+        </select>
+
+        <textarea
+            name="content"
+            placeholder="Paste your code here..."
+        ></textarea>
+
+        <button type="submit">
+            Create Paste
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
