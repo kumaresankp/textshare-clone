@@ -4,3 +4,4 @@ sqlalchemy
 jinja2
 aiosqlite
 pygments
+python-multipart
