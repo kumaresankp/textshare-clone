@@ -1,29 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>{{ paste.title if paste else 'Paste' }}</title>
 
-    <link rel="stylesheet" href="/static/style.css">
+{% if paste %}
+    <title>{{ paste.title }}</title>
+{% else %}
+    <title>Paste</title>
+{% endif %}
 
-    {% if style %}
-    <style>
-        {{ style | safe }}
-    </style>
-    {% endif %}
+<link rel="stylesheet" href="/static/style.css">
+
+{% if style is defined %}
+<style>
+{{ style | safe }}
+</style>
+{% endif %}
+
 </head>
+
 <body>
 
 <div class="container">
 
     {% if error %}
+
         <h1>{{ error }}</h1>
+
     {% else %}
 
         <h1>{{ paste.title }}</h1>
 
         <p>
             Share URL:
-            <a href="">
+            <a href="{{ request.url }}">
                 {{ request.url }}
             </a>
         </p>
