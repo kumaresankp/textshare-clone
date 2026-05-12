@@ -1,5 +1,6 @@
 import random
 import string
+from pathlib import Path
 
 from sqlalchemy import select
 
@@ -14,7 +15,10 @@ from starlette.templating import Jinja2Templates
 from app.database import SessionLocal
 from app.models import Paste
 
-templates = Jinja2Templates(directory="app/templates")
+BASE_DIR = Path(__file__).resolve().parent
+TEMPLATES_DIR = BASE_DIR / "templates"
+
+templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 
 def generate_slug(length=6):
@@ -28,10 +32,8 @@ def generate_slug(length=6):
 
 async def homepage(request: Request):
     return templates.TemplateResponse(
+        request,
         "index.html",
-        {
-            "request": request
-        }
     )
 
 
@@ -74,9 +76,9 @@ async def view_paste(request: Request):
 
     if not paste:
         return templates.TemplateResponse(
+            request,
             "paste.html",
             {
-                "request": request,
                 "error": "Paste not found"
             }
         )
@@ -99,9 +101,9 @@ async def view_paste(request: Request):
     )
 
     return templates.TemplateResponse(
+        request,
         "paste.html",
         {
-            "request": request,
             "paste": paste,
             "code": highlighted_code,
             "style": formatter.get_style_defs('.code')
